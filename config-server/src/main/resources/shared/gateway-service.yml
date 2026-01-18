@@ -1,0 +1,29 @@
+server:
+  port: 8080
+spring:
+  cloud:
+    gateway:
+      restricted-paths:
+        - /api/v1/[a-zA-Z]+/internal/.*
+      global-filter:
+        - LoggingGlobalFilter
+        - RestrictedPathFilter
+      routes:
+        - id: user-route
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/v1/users/**
+          filters:
+            - RewritePath=/api/v1(?<remaining>/?.*), ${remaining}
+        - id: course-route
+          uri: http://localhost:8082
+          predicates:
+              - Path=/api/v1/courses/**
+          filters:
+            - RewritePath=/api/v1(?<remaining>/?.*), ${remaining}
+        - id: payment-route
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/v1/payments/**
+          filters:
+            - RewritePath=/api/v1(?<remaining>/?.*), ${remaining}
