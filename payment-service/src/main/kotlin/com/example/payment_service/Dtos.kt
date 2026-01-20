@@ -30,3 +30,9 @@ data class UserSubCourseRequest(
     val userId: Long,
     val courseId: Long,
 )
+
+data class BaseMessage(val code: Int?, val message: String? = null){
+    companion object{
+        var OK = BaseMessage(code = 0, message = "OK")
+    }
+}

@@ -13,22 +13,27 @@ class PaymentServiceImpl(
     private val userClient: UserClient,
 ) : PaymentService {
     override fun buy(request: BuyRequest) {
-        val user = userClient.getUser(request.userId)
-        val course = courseClient.getCourse(request.courseId)
+        try {
+            val user = userClient.getUser(request.userId)
+            val course = courseClient.getCourse(request.courseId)
 
-        if (user != null && course != null) {
-            courseClient.subCourse(UserSubCourseRequest(
-                request.userId,
-                request.courseId,
-            ))
-
-            repository.save(Payment(
-                user.id,
-                course.id,
-                course.price,
-                PaymentStatus.ACCEPTED
+            if (user != null && course != null) {
+                courseClient.subCourse(UserSubCourseRequest(
+                    request.userId,
+                    request.courseId,
                 ))
+
+                repository.save(Payment(
+                    user.id,
+                    course.id,
+                    course.price,
+                    PaymentStatus.ACCEPTED
+                ))
+            }
+        }catch (e: FeignClientException){
+            throw e
         }
+
 
 
     }
