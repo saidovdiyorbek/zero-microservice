@@ -1,5 +1,6 @@
 package com.example.user_service
 
+import jakarta.validation.Valid
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -16,13 +17,13 @@ class UserController(
     ) {
 
     @PostMapping("")
-    fun create(@RequestBody request: UserCreateRequest) = service.create(request)
+    fun create(@Valid @RequestBody request: UserCreateRequest) = service.create(request)
 
     @GetMapping("/{id}")
     fun getOne(@PathVariable id: Long): UserResponse = service.getOne(id)
 
     @PutMapping("/{id}")
-    fun update(@PathVariable id: Long, @RequestBody request: UserUpdateRequest) = service.update(id, request)
+    fun update(@Valid @PathVariable id: Long, @RequestBody request: UserUpdateRequest) = service.update(id, request)
 
     @DeleteMapping("/{id}")
     fun delete(@PathVariable id: Long) = service.delete(id)
