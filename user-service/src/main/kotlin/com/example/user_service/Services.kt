@@ -7,6 +7,7 @@ interface UserService {
     fun getOne(id: Long): UserResponse
     fun update(id: Long, request: UserUpdateRequest)
     fun delete(id: Long)
+    fun register(register: RegisterRequest)
 }
 
 @Service
@@ -39,11 +40,24 @@ class UserServiceImpl(
     }
 
     override fun update(id: Long, request: UserUpdateRequest) {
-        TODO("Not yet implemented")
+        repository.findByIdAndDeletedFalse(id)?.let { user ->
+            request.firstname?.let { user.firstName = it }
+            request.lastname?.let { user.lastName = it }
+            request.phoneNumber?.let { repository.existsUserByPhoneNumberAndDeletedFalse(it).takeIf { it }?.let {
+                throw PhoneNumberAlreadyExists()
+            }
+                user.phoneNumber = it
+            }
+            request.password?.let { user.password = it }
+            repository.save(user)
+        }
     }
 
     override fun delete(id: Long) {
-        TODO("Not yet implemented")
+        repository.findByIdAndDeletedFalse(id)?.let {
+            repository.trash(id)
+        }
+        throw UserNotFoundException()
     }
 
     override fun register(register: RegisterRequest) {
