@@ -64,6 +64,7 @@ class CourseServiceImpl(
 
 interface UserCourseService{
     fun subCourse(request: UserSubCourseRequest): Boolean
+    fun getCourseBoughtCount(courseId: Long): CourseBoughtCount
 }
 
 @Service
@@ -81,5 +82,18 @@ class UserCourseServiceImpl(
             return true
         }
         return false
+    }
+
+    override fun getCourseBoughtCount(courseId: Long): CourseBoughtCount {
+        courseRepository.findByIdAndDeletedFalse(courseId)?.let { course ->
+            val boughtCount = repository.getCourseBoughtCount(courseId)
+            return CourseBoughtCount(
+                course.title,
+                course.duration,
+                course.price,
+                boughtCount
+            )
+        }
+        throw CourseNotFoundException()
     }
 }

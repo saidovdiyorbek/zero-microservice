@@ -30,4 +30,7 @@ class CourseController(
     //user course
     @PostMapping("/sub-course")
     fun subCourse(@RequestBody request: UserSubCourseRequest): Boolean = userCourseService.subCourse(request)
+
+    @GetMapping("/course-bought-count/{courseId}")
+    fun getCourseBoughtCount(@PathVariable courseId: Long): CourseBoughtCount = userCourseService.getCourseBoughtCount(courseId)
 }

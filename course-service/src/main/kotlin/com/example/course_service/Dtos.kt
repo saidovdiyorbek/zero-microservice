@@ -31,3 +31,11 @@ data class UserSubCourseRequest(
     val userId: Long,
     val courseId: Long,
 )
+
+data class CourseBoughtCount(
+    val title: String,
+    val duration: String,
+    val price: BigDecimal,
+    val boughtCount: Int
+
+)
