@@ -26,4 +26,7 @@ class UserController(
 
     @DeleteMapping("/{id}")
     fun delete(@PathVariable id: Long) = service.delete(id)
+
+    @PostMapping("/register")
+    fun register(@Valid @RequestBody register: RegisterRequest) = service.register(register)
 }

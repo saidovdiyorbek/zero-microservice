@@ -46,4 +46,16 @@ class UserServiceImpl(
         TODO("Not yet implemented")
     }
 
+    override fun register(register: RegisterRequest) {
+        repository.existsUserByPhoneNumberAndDeletedFalse(register.phoneNumber).takeIf { it }?.let {
+            throw PhoneNumberAlreadyExists()
+        }
+        repository.save(User(
+            firstName = register.firstname,
+            lastName = register.lastname?.let { register.lastname ?: null },
+            phoneNumber = register.phoneNumber,
+            password = register.password,
+        ))
+    }
+
 }
